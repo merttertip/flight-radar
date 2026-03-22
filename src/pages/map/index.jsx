@@ -21,7 +21,13 @@ const Map = () => {
   );
 
   useEffect(() => {
-    setInterval(() => dispatch(getFlights()), 10000);
+    // 10 saniyede bir tekrar api'den güncel verileri al
+    const id = setInterval(() => dispatch(getFlights()), 10000);
+
+    // component ekrandan ayrılınca intervalı sıfırla
+    return () => {
+      clearInterval(id);
+    };
   }, []);
 
   return (
